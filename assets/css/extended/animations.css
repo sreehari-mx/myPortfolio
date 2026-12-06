@@ -1,0 +1,86 @@
+/* ===== Variables ===== */
+body {
+  --accent: #52525b;
+  --accent-soft: rgba(82, 82, 91, 0.1);
+  --ease: 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+body.dark,
+:root[data-theme="dark"] body {
+  --accent: #a1a1aa;
+  --accent-soft: rgba(161, 161, 170, 0.12);
+}
+
+/* ===== Typing line ===== */
+.typing {
+  min-height: 1.6em;
+  margin-bottom: 12px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  color: var(--accent);
+}
+
+.typing::after {
+  content: "|";
+  margin-left: 2px;
+}
+
+/* ===== Hover and focus colors ===== */
+#menu a span:not(.active) {
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 2px no-repeat;
+}
+
+#menu a:is(:hover, :focus-visible) span:not(.active) {
+  background-size: 100% 2px;
+}
+
+#menu a:is(:hover, :focus-visible) span,
+.logo a:is(:hover, :focus-visible),
+#theme-toggle:is(:hover, :focus-visible),
+.social-icons a:is(:hover, :focus-visible) svg {
+  color: var(--accent);
+}
+
+.social-icons a {
+  display: inline-block;
+  padding: 8px;
+  border-radius: 10px;
+}
+
+.social-icons a:is(:hover, :focus-visible) {
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+:is(.post-entry, .top-link, .button):hover {
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
+}
+
+/* ===== Motion ===== */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes fadeUp {
+    from { opacity: 0; translate: 0 16px; }
+  }
+
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+
+  .profile_inner > *,
+  .post-entry {
+    animation: fadeUp 0.6s ease-out backwards;
+  }
+
+  .profile_inner > :nth-child(2) { animation-delay: 0.08s; }
+  .profile_inner > :nth-child(3) { animation-delay: 0.16s; }
+  .profile_inner > :nth-child(4) { animation-delay: 0.24s; }
+  .profile_inner > :nth-child(n+5) { animation-delay: 0.32s; }
+
+  .typing::after { animation: blink 1s step-end infinite; }
+
+  #menu a span { transition: background-size var(--ease), color var(--ease); }
+  .logo a { transition: color var(--ease); }
+  #theme-toggle { transition: color var(--ease), scale var(--ease); }
+  .social-icons a { transition: background var(--ease), box-shadow var(--ease), translate var(--ease); }
+  .social-icons a svg { transition: color var(--ease); }
+  .post-entry { transition: translate var(--ease), box-shadow var(--ease), border-color var(--ease); }
