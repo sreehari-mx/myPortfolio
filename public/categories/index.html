@@ -10,7 +10,7 @@
 <meta name="description" content="">
 <meta name="author" content="">
 <link rel="canonical" href="http://localhost:1313/categories/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.8fe10233a706bc87f2e08b3cf97b8bd4c0a80f10675a143675d59212121037c0.css" integrity="sha256-j&#43;ECM6cGvIfy4Is8&#43;XuL1MCoDxBnWhQ2ddWSEhIQN8A=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.52ed8a8bda4771083dd870895083236b34621c2049ede70e91a11c1f3e834dc1.css" integrity="sha256-Uu2Ki9pHcQg92HCJUIMjazRiHCBJ7ecOkaEcHz6DTcE=" rel="preload stylesheet" as="style">
 <link rel="icon" href="http://localhost:1313/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
@@ -28,34 +28,6 @@
         }
 
     </style>
-    <style>
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --theme: rgb(29, 30, 32);
-                --entry: rgb(46, 46, 51);
-                --primary: rgb(218, 218, 219);
-                --secondary: rgb(155, 156, 157);
-                --tertiary: rgb(65, 66, 68);
-                --content: rgb(196, 196, 197);
-                --code-block-bg: rgb(46, 46, 51);
-                --code-bg: rgb(55, 56, 62);
-                --border: rgb(51, 51, 51);
-            }
-
-            .list {
-                background: var(--theme);
-            }
-
-            .list:not(.dark)::-webkit-scrollbar-track {
-                background: 0 0;
-            }
-
-            .list:not(.dark)::-webkit-scrollbar-thumb {
-                border-color: var(--theme);
-            }
-        }
-
-    </style>
 </noscript><meta property="og:url" content="http://localhost:1313/categories/">
   <meta property="og:site_name" content="SREEHARI">
   <meta property="og:title" content="Categories">
@@ -67,14 +39,10 @@
 
 </head>
 
-<body class="list" id="top">
+<body class="list dark" id="top">
 <script>
-    if (localStorage.getItem("pref-theme") === "dark") {
-        document.body.classList.add('dark');
-    } else if (localStorage.getItem("pref-theme") === "light") {
+    if (localStorage.getItem("pref-theme") === "light") {
         document.body.classList.remove('dark')
-    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        document.body.classList.add('dark');
     }
 
 </script>
@@ -128,8 +96,8 @@
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/" title="">
-                    <span></span>
+                <a href="http://localhost:1313/search/" title="Search">
+                    <span>Search</span>
                 </a>
             </li>
         </ul>
@@ -158,6 +126,135 @@
         <path d="M12 6H0l6-6z" />
     </svg>
 </a>
+<script>
+(() => {
+  const img = document.querySelector('.profile_inner > img');
+  if (!img) return;
+
+  const skills = ['Linux', 'Networking', 'Web Security', 'Python'];
+
+  const column = document.createElement('div');
+  column.className = 'skills-col';
+
+  const list = document.createElement('ul');
+  list.className = 'skills';
+  skills.forEach(skill => {
+    const item = document.createElement('li');
+    item.textContent = skill;
+    list.append(item);
+  });
+
+  img.before(column);
+  column.append(img, list);
+})();
+</script>
+
+
+<script>
+(() => {
+  const name = document.querySelector('.profile_inner h1');
+  if (!name) return;
+
+  const el = document.createElement('div');
+  el.className = 'typing';
+  name.after(el);
+
+  const words = ['Cybersecurity Learner', 'Linux Enthusiast', 'Exploring Web Security'];
+
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    el.textContent = words[0];
+    return;
+  }
+
+  let w = 0, i = 0, step = 1;
+  (function type() {
+    el.textContent = words[w].slice(0, i);
+    let wait = step > 0 ? 80 : 40;
+    if (i === words[w].length && step > 0) { step = -1; wait = 1500; }
+    else if (i === 0 && step < 0) { step = 1; w = (w + 1) % words.length; }
+    i += step;
+    setTimeout(type, wait);
+  })();
+})();
+</script>
+
+
+<script>
+(() => {
+  if (!document.querySelector('.profile')) return;
+
+  const canvas = document.createElement('canvas');
+  canvas.setAttribute('aria-hidden', 'true');
+  canvas.style.cssText =
+    'position:fixed;top:0;left:0;z-index:-1;pointer-events:none;' +
+    '-webkit-mask-image:linear-gradient(90deg,#000 65%,transparent);' +
+    'mask-image:linear-gradient(90deg,#000 65%,transparent)';
+  document.body.append(canvas);
+
+  const ctx = canvas.getContext('2d');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const LINK = 130;
+  const COLOR = '161,161,170';
+  let w, h, dots;
+
+  function setup() {
+    w = innerWidth >= 900 ? innerWidth * 0.42 : 0;
+    h = innerHeight;
+    const ratio = devicePixelRatio || 1;
+    canvas.width = w * ratio;
+    canvas.height = h * ratio;
+    canvas.style.width = w + 'px';
+    canvas.style.height = h + 'px';
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+    const count = Math.round(w * h / 11000);
+    dots = Array.from({ length: count }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.3,
+      vy: (Math.random() - 0.5) * 0.3
+    }));
+    draw();
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    dots.forEach((a, i) => {
+      ctx.fillStyle = `rgba(${COLOR},0.6)`;
+      ctx.beginPath();
+      ctx.arc(a.x, a.y, 1.8, 0, Math.PI * 2);
+      ctx.fill();
+
+      for (const b of dots.slice(i + 1)) {
+        const d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d < LINK) {
+          ctx.strokeStyle = `rgba(${COLOR},${0.25 * (1 - d / LINK)})`;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+      }
+    });
+  }
+
+  function move() {
+    for (const p of dots) {
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < 0 || p.x > w) p.vx *= -1;
+      if (p.y < 0 || p.y > h) p.vy *= -1;
+    }
+    draw();
+    requestAnimationFrame(move);
+  }
+
+  addEventListener('resize', setup);
+  setup();
+  if (!still) move();
+})();
+</script>
+
 
 <script>
     let menu = document.getElementById('menu')

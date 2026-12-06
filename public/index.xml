@@ -4,7 +4,7 @@
     <title>SREEHARI</title>
     <link>http://localhost:1313/</link>
     <description>Recent content on SREEHARI</description>
-    <generator>Hugo -- 0.148.2</generator>
+    <generator>Hugo -- 0.170.0</generator>
     <language>en-us</language>
     <lastBuildDate>Mon, 15 Jun 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
@@ -31,3 +31,4 @@
     </item>
   </channel>
 </rss>
+

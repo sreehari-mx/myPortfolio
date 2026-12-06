@@ -7,7 +7,7 @@ menu:
   main:
     - identifier: home
       name: Home
-      url: 
+      url: /
       weight: 10
     - identifier: blog
       name: Blog
@@ -21,51 +21,37 @@ menu:
       name: Experience
       url: /experience/
       weight: 40
-    - #identifier: search
-      #name: Search
-      #url: 
-      #weight: 50
-    # - identifier: tags
-    #   name: Tags
-    #   url: /tags
-    #   weight: 60
-    # - identifier: notes
-    #   name: Notes
-    #   weight: 70
+    - identifier: search
+      name: Search
+      url: /search/
+      weight: 50
 
 params:
-  # theme
-  showToc: true
+  env: production
+  defaultTheme: dark
+
+  ShowToc: true
   TocOpen: false
   ShowBreadCrumbs: true
   ShowCodeCopyButtons: true
+  ShowReadingTime: true
+  ShowPostNavLinks: true
   hideMeta: false
+  hideDescriptionInList: false
 
-  # for enchanced SEO
-  env: production
-
-  # Home Page
   profileMode:
     enabled: true
     title: "SREEHARI"
-    subtitle:  Hai , I’m SREEHARI, a beginner in the field of cybersecurity with a strong passion for learning and growing in this ever-evolving industry. I’ve started this website to document and share my journey as I explore various aspects of cybersecurity, from basic concepts to more advanced techniques. My goal is to not only enhance my skills but also to contribute to the community by sharing what I learn along the way. Thanks for visiting my site – I hope you find the resources here helpful, and I look forward to connecting with fellow learners and professionals!
-
-
- 
+    subtitle: >-
+      Hai , I’m SREEHARI, a beginner in the field of cybersecurity with a strong passion for learning and growing in this ever-evolving industry. I’ve started this website to document and share my journey as I explore various aspects of cybersecurity, from basic concepts to more advanced techniques. My goal is to not only enhance my skills but also to contribute to the community by sharing what I learn along the way. Thanks for visiting my site – I hope you find the resources here helpful, and I look forward to connecting with fellow learners and professionals!
     imageUrl: "/home/newProfile.png"
-    imageWidth: 220
-    imageHeight: 220
-    # buttons:
-    #   - name: Resume
-    #     url: ""
+    imageWidth: 180
+    imageHeight: 180
+    
 
-  # List View
-  hideDescriptionInList: false
-
-  # cover image for posts
   cover:
-    hiddenInList: false # hide on list pages and home
-    hiddenInSingle: false # hide on single page
+    hiddenInList: false
+    hiddenInSingle: false
 
   socialIcons:
     - name: "email"
@@ -74,10 +60,7 @@ params:
       url: "https://www.linkedin.com/in/iamsreeharii"
     - name: "github"
       url: "https://github.com/sreehari-mx"
-    - name: "youtube"
-      url: ""
 
-  # text search
   fuseOpts:
     isCaseSensitive: false
     shouldSort: true
@@ -87,14 +70,12 @@ params:
     minMatchCharLength: 0
     keys: ["title", "permalink", "summary", "content"]
 
-# for search using Fuse.js
 outputs:
   home:
     - HTML
     - RSS
     - JSON
 
-# allow HTML in MD
 markup:
   goldmark:
     renderer:
